@@ -1,0 +1,7 @@
+/config/config.php
+/config/config.php.tmp
+/storage/installed.lock
+/storage/cron.lock
+/vendor/
+*.log
+/dist/

@@ -1,0 +1,22 @@
+# GST Calculator Pro - project ROOT .htaccess
+# Used when you cannot point the domain's document root at public/ (e.g. subdirectory installs
+# like https://example.com/gst/). It forwards every request into public/ and denies
+# direct access to app/, config/, storage/, database/, cron/, cli/, lib/, vendor/, tests/, dist/.
+# Best practice: set the (sub)domain document root to .../public in cPanel instead.
+
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(app|config|storage|database|cron|cli|lib|vendor|tests|dist)(/|$) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|phpunit\.xml|VERSION|.*\.md|.*\.sql)$ - [F,L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>
